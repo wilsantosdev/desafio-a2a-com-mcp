@@ -1,0 +1,30 @@
+[project]
+name = "agente"
+version = "1.0.0"
+description = "Agente A2A v1.0 com Host MCP v2 (2026-07-28) e ponte MRTR-Task da Hill Valley Tech"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx==0.29.0",
+    "mcp==2.4.1",
+    "pydantic==2.14.4",
+    "starlette==1.11.2",
+    "uvicorn==0.58.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+]
+
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agente"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
